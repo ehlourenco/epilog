@@ -1,4 +1,5 @@
 import { useParams } from 'react-router';
+import { ListaResenhas } from '../avaliacoes/ListaResenhas.jsx';
 import { Link } from 'react-router';
 import { Carregando, Erro, Vazio } from '../componentes/Estados.jsx';
 import { useListasDoPerfil } from '../listas/consultas.js';
@@ -56,6 +57,13 @@ export function PaginaPerfilPublico() {
           </li>
         </ul>
       </header>
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Resenhas</h2>
+        <ListaResenhas
+          filtros={{ autorApelido: p.apelido }}
+          vazio="Nenhuma resenha publicada ainda."
+        />
+      </section>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Listas</h2>
         <ListasPublicas apelido={p.apelido} />
