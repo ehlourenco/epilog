@@ -9,4 +9,7 @@ test.each([
   ['series', '/'],
   [undefined, '/'],
   [null, '/'],
+  ['/series\t1', '/'],
+  ['/a\nb', '/'],
+  ['/a\u0000b', '/'],
 ])('caminhoSeguro(%s)', (entrada, esperado) => expect(caminhoSeguro(entrada)).toBe(esperado));

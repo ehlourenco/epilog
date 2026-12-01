@@ -1,13 +1,11 @@
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { ListaResenhas } from '../avaliacoes/ListaResenhas.jsx';
-import { Link } from 'react-router';
 import { Carregando, Erro, Vazio } from '../componentes/Estados.jsx';
 import { useListasDoPerfil } from '../listas/consultas.js';
+import { mesAnoLocal } from '../lib/datas.js';
+import { plural } from '../lib/textos.js';
 import { BotaoSeguir } from '../social/BotaoSeguir.jsx';
 import { usePerfil } from './consultas.js';
-
-const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const desde = (iso) => `${MESES[Number(iso.slice(5, 7)) - 1]}/${iso.slice(0, 4)}`;
 
 function ListasPublicas({ apelido }) {
   const listas = useListasDoPerfil(apelido);
@@ -49,10 +47,10 @@ export function PaginaPerfilPublico() {
         <h1 className="text-3xl font-bold">@{p.apelido}</h1>
         {p.souEu && <p className="text-sm text-destaque">Este é você</p>}
         <BotaoSeguir apelido={p.apelido} euSigo={p.euSigo} souEu={p.souEu} />
-        <p className="text-sm text-texto-suave">No EpiLog desde {desde(p.criadoEm)}</p>
+        <p className="text-sm text-texto-suave">No EpiLog desde {mesAnoLocal(p.criadoEm)}</p>
         <ul className="flex gap-6 text-sm">
           <li>
-            <strong>{p.seguidores}</strong> seguidores
+            <strong>{p.seguidores}</strong> {plural(p.seguidores, 'seguidor', 'seguidores')}
           </li>
           <li>
             <strong>{p.seguindo}</strong> seguindo

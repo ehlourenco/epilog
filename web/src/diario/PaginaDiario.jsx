@@ -3,20 +3,15 @@ import { Carregando, Erro, Vazio } from '../componentes/Estados.jsx';
 import { Poster } from '../componentes/Poster.jsx';
 import { BarraProgresso } from './BarraProgresso.jsx';
 import { useDiario, useProgresso } from './consultas.js';
+import { separarProgresso } from './progresso.js';
 import { ItemRegistro } from './RegistrosEpisodio.jsx';
 
 const nomeTemporada = (n) => (n === 0 ? 'Especiais' : `Temporada ${n}`);
 
-function Progresso() {
-  const progresso = useProgresso();
-  if (progresso.isPending) return <Carregando />;
-  if (progresso.isError) return <Erro erro={progresso.error} aoTentarDeNovo={progresso.refetch} />;
-  if (progresso.data.length === 0) {
-    return <Vazio mensagem="Nenhuma temporada em andamento. Registre um episódio para começar." />;
-  }
+function CartoesProgresso({ linhas }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {progresso.data.map((p) => (
+      {linhas.map((p) => (
         <li key={`${p.serieTmdbId}-${p.temporadaNumero}`}>
           <Link
             to={`/series/${p.serieTmdbId}/temporadas/${p.temporadaNumero}`}
@@ -32,6 +27,31 @@ function Progresso() {
         </li>
       ))}
     </ul>
+  );
+}
+
+function Progresso() {
+  const progresso = useProgresso();
+  if (progresso.isPending) return <Carregando />;
+  if (progresso.isError) return <Erro erro={progresso.error} aoTentarDeNovo={progresso.refetch} />;
+  const { emAndamento, concluidas } = separarProgresso(progresso.data);
+  return (
+    <>
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Em andamento</h2>
+        {emAndamento.length === 0 ? (
+          <Vazio mensagem="Nenhuma temporada em andamento. Registre um episódio para começar." />
+        ) : (
+          <CartoesProgresso linhas={emAndamento} />
+        )}
+      </section>
+      {concluidas.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold">Concluídas</h2>
+          <CartoesProgresso linhas={concluidas} />
+        </section>
+      )}
+    </>
   );
 }
 
@@ -79,10 +99,7 @@ export function PaginaDiario() {
   return (
     <div className="space-y-8">
       <h1 className="text-2xl font-bold sm:text-3xl">Meu diário</h1>
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Em andamento</h2>
-        <Progresso />
-      </section>
+      <Progresso />
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Registros</h2>
         <Registros />

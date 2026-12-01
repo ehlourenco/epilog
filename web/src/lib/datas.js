@@ -12,3 +12,11 @@ export function formatarData(data) {
   const [ano, mes, dia] = data.split('-');
   return `${dia}/${mes}/${ano}`;
 }
+
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+// Timestamp ISO (UTC, vindo do banco) → 'mmm/AAAA' no fuso do navegador.
+export function mesAnoLocal(iso) {
+  const data = new Date(iso);
+  return `${MESES[data.getMonth()]}/${data.getFullYear()}`;
+}
