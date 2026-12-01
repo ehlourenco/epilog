@@ -11,7 +11,7 @@ Autores: Nivea Maria Seger e Enzo Holtz Lourenço · Professora: Débora Cabral 
 ## Requisitos
 
 - **Node.js 24 ou mais novo** (`node -v`)
-- As chaves do projeto Supabase compartilhado e o token de leitura do TMDB. **Peça ao Enzo, em privado**; elas nunca vão para o Git.
+- As chaves do projeto Supabase compartilhado e o token de leitura do TMDB.
 
 ## Configurar
 
