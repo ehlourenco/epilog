@@ -24,17 +24,27 @@ export function useProgresso() {
   return useQuery({ queryKey: ['progresso'], queryFn: () => api('/me/progresso') });
 }
 
-function useMutacaoDoDiario(mutationFn) {
-  const queryClient = useQueryClient();
-  return useMutation({
+const CHAVES_DO_DIARIO = ['meu-estado-temporada', 'diario', 'progresso'];
+
+export function opcoesMutacaoDoDiario(queryClient, mutationFn) {
+  return {
     mutationFn,
+    // Cancela as cargas em andamento antes de gravar: uma 1ª carga ainda sem dados não é cancelada pela
+    // invalidação (o TanStack Query a reaproveita) e chegaria com o estado de antes do registro.
+    onMutate: () =>
+      Promise.all(
+        CHAVES_DO_DIARIO.map((chave) => queryClient.cancelQueries({ queryKey: [chave] })),
+      ),
     onSuccess: () =>
       Promise.all(
-        ['meu-estado-temporada', 'diario', 'progresso'].map((chave) =>
-          queryClient.invalidateQueries({ queryKey: [chave] }),
-        ),
+        CHAVES_DO_DIARIO.map((chave) => queryClient.invalidateQueries({ queryKey: [chave] })),
       ),
-  });
+  };
+}
+
+function useMutacaoDoDiario(mutationFn) {
+  const queryClient = useQueryClient();
+  return useMutation(opcoesMutacaoDoDiario(queryClient, mutationFn));
 }
 
 export const useRegistrarVisualizacao = () =>
