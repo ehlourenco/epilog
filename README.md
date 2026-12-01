@@ -3,7 +3,6 @@
 Diário e catálogo de séries de TV. Você pesquisa séries existentes, registra cada **episódio** assistido (com data e reassistidas), acompanha o progresso por temporada, dá nota e escreve resenhas sobre a **série**, organiza listas e acompanha as resenhas de quem segue. Inspirado no Letterboxd, adaptado ao nível de episódios.
 
 Trabalho final de Desenvolvimento Web (OTES-02) — UDESC, 2026/2.
-Autores: Nivea Maria Seger e Enzo Holtz Lourenço · Professora: Débora Cabral Nazário.
 
 - Design, plano de implementação e estado atual: [`docs/`](docs/), em especial o [checkpoint da Etapa 1](docs/checkpoint-etapa-1.md)
 - Arquitetura: React + Vite → API REST Express → Supabase (PostgreSQL + Auth, com RLS) e TMDB
