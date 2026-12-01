@@ -72,7 +72,7 @@ function Registros() {
             <span>{item.episodio.nome ?? `Episódio ${item.episodio.numero}`}</span>
             <Link
               to={`/series/${item.serie.tmdbId}`}
-              className="text-sm text-texto-suave underline"
+              className="inline-flex min-h-6 items-center text-sm text-texto-suave underline"
             >
               {item.serie.nome}
             </Link>

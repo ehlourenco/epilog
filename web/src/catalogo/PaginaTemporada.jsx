@@ -81,7 +81,7 @@ export function PaginaTemporada() {
       <header className="space-y-1">
         <Link
           to={`/series/${tmdbId}`}
-          className="text-sm text-texto-suave underline hover:text-texto"
+          className="inline-flex min-h-6 items-center text-sm text-texto-suave underline hover:text-texto"
         >
           ← {temporada.serieNome}
         </Link>

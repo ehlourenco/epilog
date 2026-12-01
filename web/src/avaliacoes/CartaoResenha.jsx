@@ -21,11 +21,17 @@ export function CartaoResenha({ resenha, mostrarSerie = true, acoes = null }) {
       )}
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <Link to={`/u/${resenha.autor.apelido}`} className="font-semibold hover:text-destaque">
+          <Link
+            to={`/u/${resenha.autor.apelido}`}
+            className="inline-flex min-h-6 items-center font-semibold hover:text-destaque"
+          >
             @{resenha.autor.apelido}
           </Link>
           {mostrarSerie && (
-            <Link to={`/series/${resenha.serie.tmdbId}`} className="underline">
+            <Link
+              to={`/series/${resenha.serie.tmdbId}`}
+              className="inline-flex min-h-6 items-center underline"
+            >
               {resenha.serie.nome}
             </Link>
           )}
