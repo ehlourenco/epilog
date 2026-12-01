@@ -35,7 +35,8 @@ export function opcoesMutacaoDoDiario(queryClient, mutationFn) {
       Promise.all(
         CHAVES_DO_DIARIO.map((chave) => queryClient.cancelQueries({ queryKey: [chave] })),
       ),
-    onSuccess: () =>
+    // onSettled (e não onSuccess): se a gravação falhar, a carga cancelada acima também é refeita.
+    onSettled: () =>
       Promise.all(
         CHAVES_DO_DIARIO.map((chave) => queryClient.invalidateQueries({ queryKey: [chave] })),
       ),

@@ -15,8 +15,8 @@ Duração alvo: **10 minutos de demonstração**. O roteiro segue os casos de us
   - uma janela normal (o apresentador) e uma anônima (o visitante);
   - zoom de 125% para o projetor;
   - abas desnecessárias fechadas.
-- [ ] **Conta nova para a apresentação:** use um e-mail que ainda não exista, como `apresentacao-0212@example.com`, e o apelido `turma_otes`.
-- [ ] **Apague as contas de ensaio** em *Authentication → Users → Delete user*, no painel do Supabase. Isso apaga tudo o que a conta fez: seguir, curtidas, resenhas e listas. Assim as contagens da Ana voltam ao normal e o apelido `turma_otes` fica livre para o dia.
+- [ ] **Conta nova para a apresentação:** use um e-mail que ainda não exista, como `apresentacao-0212@example.com`, e o apelido `turma_otes`. Nos ensaios, use sempre e-mails que comecem com `apresentacao-` e terminem em `@example.com`.
+- [ ] **Apague as contas de ensaio** no painel do Supabase: em *Authentication → Users*, procure `apresentacao-` e apague cada uma (*Delete user*). Só devem sobrar as três `demo-*@example.com` e a sua conta pessoal. Apagar a conta apaga tudo o que ela fez: seguir, curtidas, resenhas e listas. Assim as resenhas de ensaio somem do Breaking Bad, a Ana volta a 2 seguidores e o apelido `turma_otes` fica livre para o dia.
 
 ## Subir
 
@@ -71,7 +71,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 > **Fala:** "A nota e a resenha são da série, não do episódio. A data de publicação é do servidor: editar o texto depois não muda a data."
 
 ### 5. Listas (RF05)
-1. No campo **Buscar séries…** do cabeçalho, busque `stranger`. Em **Stranger Things**, clique em **+ Quero assistir**. O botão vira "✓ Na Quero assistir".
+1. No campo **Buscar séries…** do cabeçalho, busque `stranger` e abra **Stranger Things**. Na página da série, clique em **+ Quero assistir**: o botão vira "✓ Na Quero assistir".
 2. No menu, abra **Minhas listas**. A Quero assistir vem primeiro e não pode ser apagada.
 3. Crie a lista **"Favoritas da turma"**, **pública**.
 4. Volte para Breaking Bad e, em **Adicionar à lista ▾**, marque "Favoritas da turma". A caixa marca na hora.
@@ -98,7 +98,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
   - API Express;
   - Supabase (Postgres com RLS) como banco e autenticação;
   - TMDB para o catálogo.
-- **Testes:** 160 automatizados (131 na API e 29 no front), mais 13 verificações das regras contra o banco real.
+- **Testes:** 161 automatizados (131 na API e 30 no front), mais 13 verificações das regras contra o banco real.
 - **Processo:** desenvolvimento por PRs no GitHub, um por requisito.
 
 ## Plano B
@@ -106,7 +106,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 | Problema | O que fazer |
 |---|---|
 | Sem internet | Hotspot do celular. Sem rede, nem o banco nem o catálogo respondem. |
-| Busca falha ("catálogo indisponível") | Abra as séries pela URL, que vêm do banco: `/series/1396` (Breaking Bad), `/series/1399` (Game of Thrones), `/series/66732` (Stranger Things), `/series/2316` (The Office). Aparece o aviso de que os dados podem estar desatualizados. |
+| Busca falha ("catálogo indisponível") | Abra as séries pela URL, que vêm do banco: `/series/1396` (Breaking Bad), `/series/1399` (Game of Thrones), `/series/66732` (Stranger Things), `/series/2316` (The Office). Elas abrem normalmente, vindas do banco. A busca é a única parte que precisa do TMDB ao vivo. |
 | Supabase pausado | Painel do Supabase → *Restore* (alguns minutos). Faça isso na véspera. |
 | E-mail "já existe conta" no cadastro | Troque o número no e-mail (`apresentacao-0212b@example.com`). |
 | Porta 3333 ou 5173 ocupada | Feche o outro terminal que esteja rodando `npm run dev`. |

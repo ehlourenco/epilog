@@ -30,3 +30,30 @@ test('registrar durante a primeira carga do estado não deixa o estado antigo na
   });
   parar();
 });
+
+// Achado da revisão: se o registro falhar, a 1ª carga cancelada no onMutate precisa ser refeita;
+// senão a barra de progresso e o "Visto N×" somem até a próxima ação.
+test('registro que falha durante a primeira carga ainda recarrega o estado', async () => {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
+  const chave = ['meu-estado-temporada', '1396', '1'];
+  let chamadas = 0;
+  const observador = new QueryObserver(queryClient, {
+    queryKey: chave,
+    queryFn: async () => {
+      chamadas += 1;
+      await new Promise((r) => setTimeout(r, 50));
+      return `carga ${chamadas}`;
+    },
+  });
+  const parar = observador.subscribe(() => {});
+  const falha = async () => {
+    throw new Error('sem conexão');
+  };
+  await new MutationObserver(queryClient, opcoesMutacaoDoDiario(queryClient, falha))
+    .mutate({})
+    .catch(() => {});
+  await vi.waitFor(() => expect(queryClient.getQueryData(chave)).toBeDefined(), { timeout: 1000 });
+  parar();
+});
