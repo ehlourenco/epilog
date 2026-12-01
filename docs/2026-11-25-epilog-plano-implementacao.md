@@ -762,7 +762,7 @@ test('seguir a si mesmo → 400', async () => {
 - Criar: `api/scripts/dados-demo.js`, `docs/roteiro-apresentacao.md`
 - Modificar: `api/package.json` (script `"dados:demo": "node --env-file=.env scripts/dados-demo.js"`) e as páginas que falharem na revisão.
 
-- [ ] **Passo 1: revisão de acessibilidade e responsividade, página por página.** Conferir:
+- [x] **Passo 1: revisão de acessibilidade e responsividade, página por página.** Conferir:
   - um `<h1>` por página;
   - `label` em todo campo;
   - foco visível;
@@ -771,10 +771,10 @@ test('seguir a si mesmo → 400', async () => {
   - alvos de toque ≥ 24 px;
   - 360 px sem rolagem horizontal;
   - estados de vazio e de erro (com "Tentar de novo") em todas as telas de dados.
-- [ ] **Passo 2: `dados-demo.js`.** Idempotente: pula o que já existe. Usa o cliente admin e `criarServicoCatalogo` para cachear as séries 1399, 1396, 66732 e 2316. Cria `ana_series`, `bruno_tv` e `carla_maratona` (`demo-*@example.com`, senha em `DEMO_SENHA`), mais seguidores entre os três, uma resenha com texto de cada um (uma com spoiler), registros no diário e uma lista pública.
-- [ ] **Passo 3: `docs/roteiro-apresentacao.md`.** A sequência segue os casos de uso da Figura 1: visitante busca → série → temporada → cria conta → registra o E01 duas vezes (1 de N) → avalia com spoiler → Quero assistir → lista pública → abre o perfil de `ana_series` → segue → feed → curte. Incluir também o checklist da véspera: reativar o Supabase, `CACHE_CATALOGO_HORAS` alto no dia, rodar `npm run verificar:banco -w api` e ensaiar a busca na rede da apresentação.
-- [ ] **Passo 4 (opcional, primeiro corte):** "Em alta" no Início. `GET /series/em-alta` → TMDB `/tv/popular?language=pt-BR`, exibido quando não há `q`.
-- [ ] **Passo 5:** `npm test && npm run dados:demo -w api && npm run verificar:banco -w api`. Esperado: tudo verde. Depois, um ensaio completo seguindo o roteiro.
+- [x] **Passo 2: `dados-demo.js`.** Idempotente: pula o que já existe. Usa o cliente admin e `criarServicoCatalogo` para cachear as séries 1399, 1396, 66732 e 2316. Cria `ana_series`, `bruno_tv` e `carla_maratona` (`demo-*@example.com`, senha em `DEMO_SENHA`), mais seguidores entre os três, uma resenha com texto de cada um (uma com spoiler), registros no diário e uma lista pública.
+- [x] **Passo 3: `docs/roteiro-apresentacao.md`.** A sequência segue os casos de uso da Figura 1: visitante busca → série → temporada → cria conta → registra o E01 duas vezes (1 de N) → avalia com spoiler → Quero assistir → lista pública → abre o perfil de `ana_series` → segue → feed → curte. Incluir também o checklist da véspera: reativar o Supabase, `CACHE_CATALOGO_HORAS` alto no dia, rodar `npm run verificar:banco -w api` e ensaiar a busca na rede da apresentação.
+- [ ] **Passo 4 (opcional, primeiro corte):** "Em alta" no Início. `GET /series/em-alta` → TMDB `/tv/popular?language=pt-BR`, exibido quando não há `q`. **Cortado em 01/12** para sobrar tempo de ensaio.
+- [x] **Passo 5:** `npm test && npm run dados:demo -w api && npm run verificar:banco -w api`. Esperado: tudo verde. Depois, um ensaio completo seguindo o roteiro.
 - [ ] **Passo 6: commit e PR.** `git commit -m "chore: acabamento, dados de demonstração e roteiro"`
 
 ### Task 16 (ter 01/12, **só se** a apresentação não puder rodar local): Publicação

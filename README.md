@@ -46,6 +46,16 @@ npm run dev
 - Interface: http://localhost:5173
 - API: http://localhost:3333/api (o Vite repassa `/api` para ela)
 
+## Dados de demonstração e apresentação
+
+```bash
+npm run dados:demo -w api   # cria @ana_series, @bruno_tv e @carla_maratona com diário, resenhas, listas e seguidores
+```
+
+Antes, defina `DEMO_SENHA` (8 caracteres ou mais) no `api/.env`; ela é a senha das três contas. O script pode rodar de novo: o que já existe é pulado.
+
+O passo a passo da apresentação, com o checklist da véspera e o plano B, está em [`docs/roteiro-apresentacao.md`](docs/roteiro-apresentacao.md).
+
 ## Testes
 
 ```bash
