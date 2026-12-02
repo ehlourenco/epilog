@@ -3,21 +3,8 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useAuth } from '../auth/contexto.js';
 import { caminhoSeguro } from '../auth/voltar.js';
 import { supabase } from '../lib/supabase.js';
+import { traduzirErroAuth } from './erros.js';
 import { REGRA_APELIDO, apelidoValido, normalizarApelido, verificarApelido } from './consultas.js';
-
-const MENSAGENS = {
-  invalid_credentials: 'E-mail ou senha incorretos.',
-  user_already_exists: 'Já existe conta com esse e-mail.',
-  email_exists: 'Já existe conta com esse e-mail.',
-  weak_password: 'A senha precisa ter pelo menos 6 caracteres.',
-  unexpected_failure: 'Não foi possível criar a conta. Verifique o apelido e tente de novo.',
-};
-const POR_TEXTO = {
-  'Invalid login credentials': MENSAGENS.invalid_credentials,
-  'User already registered': MENSAGENS.user_already_exists,
-};
-const traduzir = (erro) =>
-  MENSAGENS[erro?.code] ?? POR_TEXTO[erro?.message] ?? erro?.message ?? 'Algo deu errado.';
 
 const campo = 'min-h-11 w-full rounded-md border border-borda bg-fundo px-3';
 const botao =
@@ -72,7 +59,7 @@ export function PaginaEntrar() {
     setEnviando(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
     setEnviando(false);
-    if (error) return setErro(traduzir(error));
+    if (error) return setErro(traduzirErroAuth(error));
     navigate(destino, { replace: true });
   }
 
@@ -91,7 +78,7 @@ export function PaginaEntrar() {
       options: { data: { apelido: normalizarApelido(apelido) } },
     });
     setEnviando(false);
-    if (error) return setErro(traduzir(error));
+    if (error) return setErro(traduzirErroAuth(error));
     if (!data.session)
       return setAviso('Conta criada! Confirme pelo link enviado ao seu e-mail e depois entre.');
     navigate(destino, { replace: true });

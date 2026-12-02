@@ -2,10 +2,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api.js';
 
 // Atualiza o perfil na tela antes da resposta (otimista) e desfaz se a API recusar.
-export function useSeguir(apelido) {
-  const queryClient = useQueryClient();
+export function opcoesSeguir(queryClient, apelido) {
   const chave = ['perfil', apelido];
-  return useMutation({
+  return {
     mutationFn: (seguir) =>
       api(`/perfis/${encodeURIComponent(apelido)}/seguir`, { metodo: seguir ? 'PUT' : 'DELETE' }),
     onMutate: async (seguir) => {
@@ -22,8 +21,18 @@ export function useSeguir(apelido) {
     },
     onError: (_erro, _seguir, contexto) =>
       contexto?.anterior && queryClient.setQueryData(chave, contexto.anterior),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: chave }),
-  });
+    // Seguir muda o feed (Atividade) e as contagens dos perfis, inclusive o "seguindo" do próprio.
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['perfil'] }),
+        queryClient.invalidateQueries({ queryKey: ['resenhas', { soSeguidos: true }] }),
+      ]),
+  };
+}
+
+export function useSeguir(apelido) {
+  const queryClient = useQueryClient();
+  return useMutation(opcoesSeguir(queryClient, apelido));
 }
 
 // Curtir/descurtir uma resenha: ajusta na hora todas as listas de resenhas em cache e confirma com a API.

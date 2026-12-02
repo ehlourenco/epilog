@@ -8,7 +8,7 @@ export function Rodape() {
           <img src="/tmdb-logo.svg" alt="The Movie Database (TMDB)" className="h-3" />
           <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
         </div>
-        <Link to="/sobre" className="underline hover:text-texto">
+        <Link to="/sobre" className="inline-flex min-h-6 items-center underline hover:text-texto">
           Sobre o EpiLog
         </Link>
       </div>

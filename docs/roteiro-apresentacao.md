@@ -1,0 +1,112 @@
+# Roteiro da apresentação: EpiLog (02/12/2026)
+
+Duração alvo: **10 minutos de demonstração**. O roteiro segue os casos de uso, do visitante ao usuário que acompanha amigos, e passa por todos os requisitos, do RF01 ao RF06.
+
+## Véspera (01/12) e manhã do dia
+
+- [ ] **Supabase ativo.** O plano gratuito pausa depois de ~7 dias sem uso. Abra o painel e, se o projeto estiver *Paused*, clique em *Restore*; leva alguns minutos.
+- [ ] **Código atualizado:** `git checkout main && git pull`. Se o `package-lock.json` mudou, rode `npm install` também.
+- [ ] **Testes:** `npm test`. Todos verdes.
+- [ ] **Banco:** `npm run verificar:banco -w api` deve terminar com "Todas as 13 verificações passaram".
+- [ ] **Dados de demonstração:** `npm run dados:demo -w api`. Se já rodou antes, termina com "0 itens criados" e não duplica nada.
+- [ ] **Cache longo no dia:** no `api/.env`, `CACHE_CATALOGO_HORAS=720`. Depois, abra uma vez as séries do roteiro (`/series/1396`, `/series/66732` e as temporadas 1). Assim elas passam a vir do banco mesmo se o TMDB oscilar.
+- [ ] **Rede da sala:** o banco (Supabase) e o catálogo (TMDB) estão na internet. Teste a busca na rede da UDESC. O plano B é o hotspot do celular.
+- [ ] **Navegador:**
+  - uma janela normal (o apresentador) e uma anônima (o visitante);
+  - zoom de 125% para o projetor;
+  - abas desnecessárias fechadas.
+- [ ] **Conta nova para a apresentação:** use um e-mail que ainda não exista, como `apresentacao-0212@example.com`, e o apelido `turma_otes`. Nos ensaios, use sempre e-mails que comecem com `apresentacao-` e terminem em `@example.com`.
+- [ ] **Apague as contas de ensaio** no painel do Supabase: em *Authentication → Users*, procure `apresentacao-` e apague cada uma (*Delete user*). Só devem sobrar as três `demo-*@example.com` e a sua conta pessoal. Apagar a conta apaga tudo o que ela fez: seguir, curtidas, resenhas e listas. Assim as resenhas de ensaio somem do Breaking Bad, a Ana volta a 2 seguidores e o apelido `turma_otes` fica livre para o dia.
+
+## Subir
+
+```
+cd epilog
+npm run dev
+```
+
+Abra **http://localhost:5173**, sem estar logado.
+
+Contas prontas (criadas pelo `dados:demo`):
+
+| Conta | O que tem |
+|---|---|
+| `@ana_series` | resenha de Breaking Bad (5★) e a lista pública "Para maratonar nas férias" |
+| `@bruno_tv` | resenha de Game of Thrones com spoiler |
+| `@carla_maratona` | resenha de Stranger Things |
+
+A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas durante a apresentação.
+
+## A demonstração
+
+### 1. Catálogo (RF01), como visitante
+1. Na página inicial, digite `breaking` no campo de busca (os resultados aparecem enquanto você digita) e abra **Breaking Bad**.
+2. Mostre o pôster, os gêneros, a sinopse em português e a lista de temporadas.
+3. Abra a **Temporada 1**: são 7 episódios, com nome e descrição.
+
+> **Fala:** "Os dados vêm do TMDB e ficam guardados no nosso banco, então a série abre mesmo se o TMDB cair. O rodapé tem a atribuição que o TMDB exige."
+
+### 2. Conta (RF02)
+1. Ainda sem login, clique em **Registrar** no episódio 1. O app manda para **Entrar**.
+2. Escolha a aba **Criar conta**: apelido `turma_otes`, e-mail novo, senha com 6 ou mais caracteres.
+3. Depois de criar a conta, o app **volta para a mesma temporada**.
+
+> **Fala:** "O apelido é único: a disponibilidade é conferida quando você sai do campo. Depois do cadastro, a pessoa volta para onde estava."
+
+### 3. Diário e progresso (RF03)
+1. Em **Registrar** no E01, a data já vem com o dia de hoje. Confirme em **Registrar**: aparece "Visto 1×".
+2. Registre o E01 **de novo**. A caixa **Reassistida** já vem marcada. Agora aparece "Visto 2×", mas o progresso continua em **1 de 7**.
+3. Registre o E02: o progresso vai para **2 de 7**.
+4. No menu da conta, abra **Diário**:
+   - "Em andamento" mostra a temporada;
+   - "Registros" mostra cada visualização, com Editar e Excluir.
+
+> **Fala:** "O diário é por episódio, e cada visualização tem data. Reassistir cria um registro novo, mas não conta em dobro no progresso. É o exemplo do nosso resumo."
+
+### 4. Nota e resenha (RF04)
+1. Volte para **Breaking Bad** e clique em **Avaliar**.
+2. Dê **4,5 estrelas**, escreva duas linhas e marque **Contém spoiler**. Clique em **Salvar**.
+3. Na série, aparece "Sua nota". Em **Resenhas**, o texto da sua resenha fica atrás de **Mostrar spoiler**, e a resenha da `@ana_series` aparece logo abaixo.
+
+> **Fala:** "A nota e a resenha são da série, não do episódio. A data de publicação é do servidor: editar o texto depois não muda a data."
+
+### 5. Listas (RF05)
+1. No campo **Buscar séries…** do cabeçalho, busque `stranger` e abra **Stranger Things**. Na página da série, clique em **+ Quero assistir**: o botão vira "✓ Na Quero assistir".
+2. No menu, abra **Minhas listas**. A Quero assistir vem primeiro e não pode ser apagada.
+3. Crie a lista **"Favoritas da turma"**, **pública**.
+4. Volte para Breaking Bad e, em **Adicionar à lista ▾**, marque "Favoritas da turma". A caixa marca na hora.
+5. Faça o mesmo em Stranger Things.
+6. Em **Minhas listas**, abra "Favoritas da turma" e troque a ordem das duas séries com **↑/↓**.
+
+### 6. Social: seguir, feed e curtir (RF06)
+1. Em Breaking Bad, clique em **@ana_series**, na resenha dela.
+2. O perfil mostra as resenhas, a lista pública e quantos seguidores ela tem. Clique em **Seguir**: o número sobe em 1.
+3. No menu, abra **Atividade** (o feed): a resenha da Ana aparece.
+4. Clique no **♡** da resenha: ele vira **♥** e a contagem sobe em 1.
+
+> **Fala:** "O feed mostra só as resenhas de quem você segue. Curtir é idempotente, então clicar duas vezes não quebra nada."
+
+### 7. Privacidade (opcional, ~1 min)
+1. Na **janela anônima**, abra `/u/turma_otes`: a resenha e a lista pública aparecem, mas o diário não.
+2. Na janela normal, abra **Minhas listas → Quero assistir** (ela é sempre privada) e copie a URL (`/listas/<número>`). Cole na janela anônima: aparece "Lista não encontrada".
+
+> **Fala:** "Quem protege os dados é o próprio banco, com as políticas de Row Level Security do Postgres. A API fala com o banco como o usuário logado, então nem um bug na API mostraria o diário de outra pessoa."
+
+### 8. Fechamento (~1 min)
+- **Stack:**
+  - React + Vite + Tailwind no navegador;
+  - API Express;
+  - Supabase (Postgres com RLS) como banco e autenticação;
+  - TMDB para o catálogo.
+- **Testes:** 161 automatizados (131 na API e 30 no front), mais 13 verificações das regras contra o banco real.
+- **Processo:** desenvolvimento por PRs no GitHub, um por requisito.
+
+## Plano B
+
+| Problema | O que fazer |
+|---|---|
+| Sem internet | Hotspot do celular. Sem rede, nem o banco nem o catálogo respondem. |
+| Busca falha ("catálogo indisponível") | Abra as séries pela URL, que vêm do banco: `/series/1396` (Breaking Bad), `/series/1399` (Game of Thrones), `/series/66732` (Stranger Things), `/series/2316` (The Office). Elas abrem normalmente, vindas do banco. A busca é a única parte que precisa do TMDB ao vivo. |
+| Supabase pausado | Painel do Supabase → *Restore* (alguns minutos). Faça isso na véspera. |
+| E-mail "já existe conta" no cadastro | Troque o número no e-mail (`apresentacao-0212b@example.com`). |
+| Porta 3333 ou 5173 ocupada | Feche o outro terminal que esteja rodando `npm run dev`. |
