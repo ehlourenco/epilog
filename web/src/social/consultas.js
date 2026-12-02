@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api.js';
 
 // Atualiza o perfil na tela antes da resposta (otimista) e desfaz se a API recusar.
@@ -21,13 +21,23 @@ export function opcoesSeguir(queryClient, apelido) {
     },
     onError: (_erro, _seguir, contexto) =>
       contexto?.anterior && queryClient.setQueryData(chave, contexto.anterior),
-    // Seguir muda o feed (Atividade) e as contagens dos perfis, inclusive o "seguindo" do próprio.
+    // Seguir muda o feed (Atividade), as contagens dos perfis (inclusive o "seguindo" do próprio)
+    // e a lista de Encontrar pessoas.
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['perfil'] }),
         queryClient.invalidateQueries({ queryKey: ['resenhas', { soSeguidos: true }] }),
+        queryClient.invalidateQueries({ queryKey: ['pessoas'] }),
       ]),
   };
+}
+
+export function useBuscaPessoas(termo, { enabled }) {
+  return useQuery({
+    queryKey: ['pessoas', termo],
+    queryFn: () => api(`/perfis?busca=${encodeURIComponent(termo)}`),
+    enabled,
+  });
 }
 
 export function useSeguir(apelido) {

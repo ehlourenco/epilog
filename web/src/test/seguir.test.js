@@ -13,6 +13,7 @@ function clienteComCache() {
     pageParams: [null],
   });
   queryClient.setQueryData(['perfil', 'eu'], { apelido: 'eu', seguindo: 0 });
+  queryClient.setQueryData(['pessoas', 'ana'], { resultados: [] });
   queryClient.setQueryData(['perfil', 'ana_series'], {
     apelido: 'ana_series',
     euSigo: false,
@@ -30,4 +31,5 @@ test.each([
   expect(queryClient.getQueryState(FEED).isInvalidated).toBe(true);
   expect(queryClient.getQueryState(['perfil', 'eu']).isInvalidated).toBe(true);
   expect(queryClient.getQueryState(['perfil', 'ana_series']).isInvalidated).toBe(true);
+  expect(queryClient.getQueryState(['pessoas', 'ana']).isInvalidated).toBe(true);
 });
