@@ -33,3 +33,23 @@ export function useEstadoSerie(tmdbId) {
     enabled: Boolean(sessao),
   });
 }
+
+export function useEmAlta() {
+  return useQuery({
+    queryKey: ['em-alta'],
+    queryFn: () => api('/series/em-alta'),
+    staleTime: 3_600_000,
+  });
+}
+
+export function useGenero(slug, { enabled = true } = {}) {
+  return useInfiniteQuery({
+    queryKey: ['genero', slug],
+    queryFn: ({ pageParam }) => api(`/series/genero/${slug}?pagina=${pageParam}`),
+    initialPageParam: 1,
+    getNextPageParam: (ultima) =>
+      ultima.pagina < ultima.totalPaginas ? ultima.pagina + 1 : undefined,
+    enabled: Boolean(slug) && enabled,
+    staleTime: 3_600_000,
+  });
+}
