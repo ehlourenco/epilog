@@ -22,11 +22,15 @@ export function opcoesSeguir(queryClient, apelido) {
     onError: (_erro, _seguir, contexto) =>
       contexto?.anterior && queryClient.setQueryData(chave, contexto.anterior),
     // Seguir muda o feed (Atividade), as contagens dos perfis (inclusive o "seguindo" do próprio)
-    // e a lista de Encontrar pessoas.
+    // e a lista de Encontrar pessoas. O feed recarrega mesmo fora da tela, para a Atividade
+    // não abrir mostrando o feed antigo (vazio) logo depois de seguir alguém.
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['perfil'] }),
-        queryClient.invalidateQueries({ queryKey: ['resenhas', { soSeguidos: true }] }),
+        queryClient.invalidateQueries({
+          queryKey: ['resenhas', { soSeguidos: true }],
+          refetchType: 'all',
+        }),
         queryClient.invalidateQueries({ queryKey: ['pessoas'] }),
       ]),
   };

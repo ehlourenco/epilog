@@ -33,3 +33,11 @@ test.each([
   expect(queryClient.getQueryState(['perfil', 'ana_series']).isInvalidated).toBe(true);
   expect(queryClient.getQueryState(['pessoas', 'ana']).isInvalidated).toBe(true);
 });
+
+test('seguir já recarrega o feed fora da tela, para a Atividade não abrir vazia', async () => {
+  const queryClient = new QueryClient();
+  const buscarFeed = vi.fn().mockResolvedValue({ pages: [], pageParams: [] });
+  await queryClient.fetchQuery({ queryKey: FEED, queryFn: buscarFeed });
+  await new MutationObserver(queryClient, opcoesSeguir(queryClient, 'ana_series')).mutate(true);
+  expect(buscarFeed).toHaveBeenCalledTimes(2);
+});
