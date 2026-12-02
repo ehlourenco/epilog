@@ -16,7 +16,7 @@ Duração alvo: **10 minutos de demonstração**. O roteiro segue os casos de us
   - zoom de 125% para o projetor;
   - abas desnecessárias fechadas.
 - [ ] **Conta nova para a apresentação:** use um e-mail que ainda não exista, como `apresentacao-0212@example.com`, e o apelido `turma_otes`. Nos ensaios, use sempre e-mails que comecem com `apresentacao-` e terminem em `@example.com`.
-- [ ] **Apague as contas de ensaio** no painel do Supabase: em *Authentication → Users*, procure `apresentacao-` e apague cada uma (*Delete user*). Só devem sobrar as três `demo-*@example.com`, a sua conta pessoal e a da Nivea (`@nivea`, com a resenha de Breaking Bad que entra na demonstração). Apagar a conta apaga tudo o que ela fez: seguir, curtidas, resenhas e listas. Assim as resenhas de ensaio somem do Breaking Bad, a Ana volta a 2 seguidores e o apelido `turma_otes` fica livre para o dia.
+- [ ] **Apague as contas de ensaio** no painel do Supabase: em *Authentication → Users*, procure `apresentacao-` e apague cada uma (*Delete user*). Só devem sobrar as três `demo-*@example.com`, a sua conta pessoal e a da Nivea (`@nivea`, com a resenha de Breaking Bad que entra na demonstração). Apagar a conta apaga tudo o que ela fez: seguir, curtidas, resenhas e listas. Assim as resenhas de ensaio somem do Breaking Bad, os seguidores da Ana voltam ao número de antes e o apelido `turma_otes` fica livre para o dia.
 
 ## Subir
 
@@ -85,12 +85,13 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 6. Em **Minhas listas**, abra "Favoritas da turma" e troque a ordem das duas séries com **↑/↓**.
 
 ### 6. Social: seguir, feed e curtir (RF06)
-1. Em Breaking Bad, clique em **@ana_series**, na resenha dela.
-2. O perfil mostra as resenhas, a lista pública e quantos seguidores ela tem. Clique em **Seguir**: o número sobe em 1.
-3. No topo, clique em **Atividade** (o feed): a resenha da Ana aparece.
-4. Clique no **♡** da resenha: ele vira **♥** e a contagem sobe em 1.
+1. No topo, clique em **Atividade** (o feed). A conta nova ainda não segue ninguém: o feed está vazio e sugere procurar amigos.
+2. Em **Encontrar pessoas**, digite `ana`: aparece **@ana_series**, com quantos seguidores ela tem. Clique no apelido.
+3. O perfil mostra as resenhas, a lista pública e os seguidores. Clique em **Seguir**: o número sobe em 1.
+4. No topo, clique em **Atividade** de novo: a resenha da Ana aparece no feed.
+5. Clique no **♡** da resenha: ele vira **♥** e a contagem sobe em 1.
 
-> **Fala:** "O feed mostra só as resenhas de quem você segue. Curtir é idempotente, então clicar duas vezes não quebra nada."
+> **Fala:** "Para seguir um amigo, basta procurar pelo apelido, ou só um pedaço dele. O feed mostra só as resenhas de quem você segue. Curtir é idempotente, então clicar duas vezes não quebra nada."
 
 ### 7. Privacidade (opcional, ~1 min)
 1. Na **janela anônima**, abra `/u/turma_otes`: a resenha e a lista pública aparecem, mas o diário não.
@@ -104,7 +105,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
   - API Express;
   - Supabase (Postgres com RLS) como banco e autenticação;
   - TMDB para o catálogo.
-- **Testes:** 189 automatizados (143 na API e 46 no front), mais 13 verificações das regras contra o banco real.
+- **Testes:** 205 automatizados (152 na API e 53 no front), mais 13 verificações das regras contra o banco real.
 - **Processo:** desenvolvimento por PRs no GitHub, um por requisito.
 
 ## Plano B
