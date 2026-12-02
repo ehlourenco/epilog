@@ -45,6 +45,24 @@ npm run dev
 - Interface: http://localhost:5173
 - API: http://localhost:3333/api (o Vite repassa `/api` para ela)
 
+## Publicação (Vercel)
+
+No ar em **https://epilog-web-three.vercel.app**. São dois projetos na Vercel:
+
+| Projeto | Pasta | Como roda |
+|---|---|---|
+| `epilog-web` | `web/` | Site estático (Vite). O `web/vercel.json` repassa `/api` para a API, como o Vite faz no `npm run dev`, e manda as outras rotas para o React. |
+| `epilog-api` | `api/` | Função Express em São Paulo (`gru1`), a mesma região do banco. A entrada é `api/index.js`. |
+
+As variáveis de ambiente ficam no painel de cada projeto: as quatro obrigatórias da API mais `CACHE_CATALOGO_HORAS=720`, e as duas `VITE_SUPABASE_*` do site, com `VITE_API_URL=/api`.
+
+Para publicar de novo, depois de `npx vercel login`:
+
+```bash
+cd api && npx vercel pull --yes --environment=production && npx vercel build --prod && npx vercel deploy --prebuilt --prod
+cd ../web && npx vercel pull --yes --environment=production && npx vercel build --prod && npx vercel deploy --prebuilt --prod
+```
+
 ## Dados de demonstração e apresentação
 
 ```bash

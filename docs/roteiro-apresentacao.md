@@ -9,7 +9,7 @@ Duração alvo: **10 minutos de demonstração**. O roteiro segue os casos de us
 - [ ] **Testes:** `npm test`. Todos verdes.
 - [ ] **Banco:** `npm run verificar:banco -w api` deve terminar com "Todas as 13 verificações passaram".
 - [ ] **Dados de demonstração:** `npm run dados:demo -w api`. Se já rodou antes, termina com "0 itens criados" e não duplica nada.
-- [ ] **Cache longo no dia:** no `api/.env`, `CACHE_CATALOGO_HORAS=720`. Depois, abra uma vez as séries do roteiro (`/series/1396`, `/series/66732` e as temporadas 1). Assim elas passam a vir do banco mesmo se o TMDB oscilar.
+- [ ] **Cache longo no dia:** a versão publicada já usa `CACHE_CATALOGO_HORAS=720`. Para o plano B local, ponha o mesmo valor no `api/.env`. Depois, abra uma vez as séries do roteiro (`/series/1396`, `/series/66732` e as temporadas 1). Assim elas passam a vir do banco mesmo se o TMDB oscilar.
 - [ ] **Rede da sala:** o banco (Supabase) e o catálogo (TMDB) estão na internet. Teste a busca na rede da UDESC. O plano B é o hotspot do celular.
 - [ ] **Navegador:**
   - uma janela normal (o apresentador) e uma anônima (o visitante);
@@ -20,12 +20,16 @@ Duração alvo: **10 minutos de demonstração**. O roteiro segue os casos de us
 
 ## Subir
 
+Abra **https://epilog-web-three.vercel.app**, sem estar logado. Funciona em qualquer computador com internet. A primeira chamada à API depois de um tempo parada pode levar uns 2 s; abra uma série antes de começar para aquecer.
+
+Se o endereço publicado falhar, rode localmente (plano B):
+
 ```
 cd epilog
 npm run dev
 ```
 
-Abra **http://localhost:5173**, sem estar logado.
+e abra **http://localhost:5173**.
 
 Contas prontas (criadas pelo `dados:demo`):
 
@@ -106,6 +110,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 | Problema | O que fazer |
 |---|---|
 | Sem internet | Hotspot do celular. Sem rede, nem o banco nem o catálogo respondem. |
+| Endereço publicado fora do ar | Rode localmente: `npm run dev` e http://localhost:5173 (seção "Subir"). |
 | Busca falha ("catálogo indisponível") | Abra as séries pela URL, que vêm do banco: `/series/1396` (Breaking Bad), `/series/1399` (Game of Thrones), `/series/66732` (Stranger Things), `/series/2316` (The Office). Elas abrem normalmente, vindas do banco. A busca é a única parte que precisa do TMDB ao vivo. |
 | Supabase pausado | Painel do Supabase → *Restore* (alguns minutos). Faça isso na véspera. |
 | E-mail "já existe conta" no cadastro | Troque o número no e-mail (`apresentacao-0212b@example.com`). |
