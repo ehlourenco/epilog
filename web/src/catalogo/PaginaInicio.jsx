@@ -6,6 +6,7 @@ import { CartoesProgresso } from '../diario/CartoesProgresso.jsx';
 import { useProgresso } from '../diario/consultas.js';
 import { separarProgresso } from '../diario/progresso.js';
 import { CartaoSerie } from './CartaoSerie.jsx';
+import { termoAposNovaBusca } from './busca.js';
 import { useBusca, useEmAlta, useGenero } from './consultas.js';
 import { GENEROS, generoDoTermo, generoPorSlug } from './generos.js';
 
@@ -187,7 +188,7 @@ export function PaginaInicio() {
   // (ajuste durante o render, como recomenda o React, em vez de um efeito).
   if (q !== qAnterior) {
     setQAnterior(q);
-    setTermo(q);
+    setTermo(termoAposNovaBusca(termo, q));
   }
 
   // Debounce de 300 ms: busca enquanto digita, sem disparar a cada tecla.
