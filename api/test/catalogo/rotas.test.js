@@ -84,3 +84,15 @@ test('gênero desconhecido → 400', async () => {
 test.each(['0', 'abc'])('página %s no gênero → 400', async (pagina) =>
   expect((await request(app).get(`/api/series/genero/terror?pagina=${pagina}`)).status).toBe(400),
 );
+
+test.each([
+  ['/api/series/em-alta', 'emAlta'],
+  ['/api/series/genero/terror', 'porGenero'],
+])('erro do TMDB em %s não sai com cabeçalho de cache', async (url, metodo) => {
+  catalogo[metodo].mockRejectedValue(
+    new ErroApi(502, 'catalogo_indisponivel', 'O catálogo de séries está indisponível no momento.'),
+  );
+  const r = await request(app).get(url);
+  expect(r.status).toBe(502);
+  expect(r.headers['cache-control']).toBeUndefined();
+});

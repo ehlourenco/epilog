@@ -6,7 +6,7 @@ import { CartoesProgresso } from '../diario/CartoesProgresso.jsx';
 import { useProgresso } from '../diario/consultas.js';
 import { separarProgresso } from '../diario/progresso.js';
 import { CartaoSerie } from './CartaoSerie.jsx';
-import { termoAposNovaBusca } from './busca.js';
+import { mensagemSemTitulos, mostrarBoasVindas, termoAposNovaBusca } from './busca.js';
 import { useBusca, useEmAlta, useGenero } from './consultas.js';
 import { GENEROS, generoDoTermo, generoPorSlug } from './generos.js';
 
@@ -177,7 +177,7 @@ function GeneroDigitado({ genero }) {
 }
 
 export function PaginaInicio() {
-  const { sessao } = useAuth();
+  const { sessao, carregando } = useAuth();
   const [params, setParams] = useSearchParams();
   const q = params.get('q')?.trim() ?? '';
   const slug = params.get('genero');
@@ -212,7 +212,7 @@ export function PaginaInicio() {
 
   return (
     <section className="space-y-6">
-      {!sessao && !q && !slug && <BoasVindas />}
+      {mostrarBoasVindas({ carregando, sessao, q, slug }) && <BoasVindas />}
       <h1 className="text-2xl font-bold sm:text-3xl">Encontre uma série</h1>
       <form role="search" onSubmit={enviar}>
         <label htmlFor="busca-principal" className="sr-only">
@@ -239,7 +239,7 @@ export function PaginaInicio() {
           {busca.isPending && <Carregando mensagem="Buscando…" />}
           {busca.isError && <Erro erro={busca.error} aoTentarDeNovo={() => busca.refetch()} />}
           {busca.isSuccess && resultados.length === 0 && (
-            <Vazio mensagem={`Nenhuma série encontrada para “${q}”.`} />
+            <Vazio mensagem={mensagemSemTitulos(q, generoBuscado)} />
           )}
           {generoBuscado && resultados.length > 0 && (
             <TituloSecao id="titulos">{`Títulos com “${q}”`}</TituloSecao>

@@ -30,12 +30,15 @@ export function criarRotasCatalogo({ catalogo }) {
   });
 
   rotas.get('/series/em-alta', async (_req, res) => {
-    res.set('Cache-Control', CACHE_DESCOBERTA).json(await catalogo.emAlta());
+    // O cabeçalho só vai junto da resposta boa: um erro do TMDB não pode ficar 1 h no cache.
+    const emAlta = await catalogo.emAlta();
+    res.set('Cache-Control', CACHE_DESCOBERTA).json(emAlta);
   });
 
   rotas.get('/series/genero/:slug', async (req, res) => {
     const { slug, pagina } = porGenero.parse({ ...req.query, slug: req.params.slug });
-    res.set('Cache-Control', CACHE_DESCOBERTA).json(await catalogo.porGenero(slug, pagina));
+    const series = await catalogo.porGenero(slug, pagina);
+    res.set('Cache-Control', CACHE_DESCOBERTA).json(series);
   });
 
   rotas.get('/series/:tmdbId', async (req, res) => {
