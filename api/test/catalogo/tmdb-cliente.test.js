@@ -41,3 +41,24 @@ test('falha de rede vira catalogo_indisponivel', async () =>
   await expect(
     criarClienteTmdb({ token: 't', fetch: vi.fn().mockRejectedValue(new TypeError('fetch failed')) }).serie(1, 'pt-BR'),
   ).rejects.toMatchObject({ status: 502 }));
+
+test('em alta usa a tendência da semana em pt-BR', async () => {
+  const fetch = fetchQue(200, { page: 1, total_pages: 1, results: [] });
+  await criarClienteTmdb({ token: 't', fetch }).emAlta();
+  const u = new URL(fetch.mock.calls[0][0]);
+  expect(u.pathname).toBe('/3/trending/tv/week');
+  expect(u.searchParams.get('language')).toBe('pt-BR');
+});
+
+test('descobrir aplica o filtro, a página e as séries mais populares com votos', async () => {
+  const fetch = fetchQue(200, { page: 2, total_pages: 9, results: [] });
+  await criarClienteTmdb({ token: 't', fetch }).descobrir({ with_genres: '35' }, 2);
+  const u = new URL(fetch.mock.calls[0][0]);
+  expect(u.pathname).toBe('/3/discover/tv');
+  expect(u.searchParams.get('with_genres')).toBe('35');
+  expect(u.searchParams.get('page')).toBe('2');
+  expect(u.searchParams.get('sort_by')).toBe('popularity.desc');
+  expect(u.searchParams.get('vote_count.gte')).toBe('200');
+  expect(u.searchParams.get('include_adult')).toBe('false');
+  expect(u.searchParams.get('language')).toBe('pt-BR');
+});

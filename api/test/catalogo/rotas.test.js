@@ -10,6 +10,8 @@ beforeEach(() => {
     buscar: vi.fn().mockResolvedValue({ pagina: 1, totalPaginas: 1, resultados: [] }),
     obterSerie: vi.fn().mockResolvedValue({ tmdbId: 1399 }),
     obterTemporada: vi.fn().mockResolvedValue({ numero: 0, episodios: [] }),
+    emAlta: vi.fn().mockResolvedValue({ resultados: [] }),
+    porGenero: vi.fn().mockResolvedValue({ pagina: 1, totalPaginas: 1, resultados: [] }),
   };
   app = criarAppDeTeste({ catalogo });
 });
@@ -57,4 +59,28 @@ test.each(['/api/series/2147483648', '/api/series/1399/temporadas/2147483648'])(
     expect(catalogo.obterSerie).not.toHaveBeenCalled();
     expect(catalogo.obterTemporada).not.toHaveBeenCalled();
   },
+);
+
+test('/series/em-alta não cai em /:tmdbId e pode ficar 1 h no cache da Vercel', async () => {
+  const r = await request(app).get('/api/series/em-alta');
+  expect(r.status).toBe(200);
+  expect(catalogo.emAlta).toHaveBeenCalled();
+  expect(r.headers['cache-control']).toBe('public, s-maxage=3600, stale-while-revalidate=86400');
+});
+
+test('gênero conhecido repassa o slug e a página 1 por padrão', async () => {
+  const r = await request(app).get('/api/series/genero/comedia');
+  expect(r.status).toBe(200);
+  expect(catalogo.porGenero).toHaveBeenCalledWith('comedia', 1);
+  expect(r.headers['cache-control']).toBe('public, s-maxage=3600, stale-while-revalidate=86400');
+});
+
+test('gênero desconhecido → 400', async () => {
+  const r = await request(app).get('/api/series/genero/xyz');
+  expect(r.status).toBe(400);
+  expect(catalogo.porGenero).not.toHaveBeenCalled();
+});
+
+test.each(['0', 'abc'])('página %s no gênero → 400', async (pagina) =>
+  expect((await request(app).get(`/api/series/genero/terror?pagina=${pagina}`)).status).toBe(400),
 );

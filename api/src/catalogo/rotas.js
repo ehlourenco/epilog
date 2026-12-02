@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { idPositivo as idTmdb, numeroTemporada } from '../util/validacao.js';
+import { GENEROS } from './generos.js';
 
 const busca = z.object({
   q: z
@@ -11,13 +12,30 @@ const busca = z.object({
   pagina: z.coerce.number().int().min(1).max(500).default(1),
 });
 
+const porGenero = z.object({
+  slug: z.enum(Object.keys(GENEROS), { error: 'Gênero desconhecido.' }),
+  pagina: z.coerce.number().int().min(1).max(500).default(1),
+});
+
+// Mudam pouco ao longo do dia: a Vercel guarda a resposta por 1 h.
+const CACHE_DESCOBERTA = 'public, s-maxage=3600, stale-while-revalidate=86400';
+
 export function criarRotasCatalogo({ catalogo }) {
   const rotas = Router();
 
-  // /series/busca precisa vir antes de /series/:tmdbId.
+  // /series/busca e /series/em-alta precisam vir antes de /series/:tmdbId.
   rotas.get('/series/busca', async (req, res) => {
     const { q, pagina } = busca.parse(req.query);
     res.json(await catalogo.buscar(q, pagina));
+  });
+
+  rotas.get('/series/em-alta', async (_req, res) => {
+    res.set('Cache-Control', CACHE_DESCOBERTA).json(await catalogo.emAlta());
+  });
+
+  rotas.get('/series/genero/:slug', async (req, res) => {
+    const { slug, pagina } = porGenero.parse({ ...req.query, slug: req.params.slug });
+    res.set('Cache-Control', CACHE_DESCOBERTA).json(await catalogo.porGenero(slug, pagina));
   });
 
   rotas.get('/series/:tmdbId', async (req, res) => {

@@ -160,3 +160,27 @@ describe('obterTemporada', () => {
     await expect(criar().obterTemporada(1396, 1)).rejects.toMatchObject({ status: 502 });
   });
 });
+
+describe('descoberta', () => {
+  const resultado = (id) => ({ id, name: `Série ${id}`, first_air_date: '2020-01-01', poster_path: `/${id}.jpg` });
+
+  test('em alta devolve só os 12 primeiros, já mapeados', async () => {
+    const tmdb = { emAlta: vi.fn().mockResolvedValue({ page: 1, total_pages: 1, results: Array.from({ length: 20 }, (_, i) => resultado(i + 1)) }) };
+    const r = await criarServicoCatalogo({ tmdb, repositorio: {}, cacheHoras: 24 }).emAlta();
+    expect(r.resultados).toHaveLength(12);
+    expect(r.resultados[0]).toEqual({ tmdbId: 1, nome: 'Série 1', ano: 2020, posterUrl: 'https://image.tmdb.org/t/p/w342/1.jpg' });
+  });
+
+  test('terror usa a etiqueta horror do TMDB', async () => {
+    const tmdb = { descobrir: vi.fn().mockResolvedValue({ page: 3, total_pages: 5, results: [resultado(7)] }) };
+    const r = await criarServicoCatalogo({ tmdb, repositorio: {}, cacheHoras: 24 }).porGenero('terror', 3);
+    expect(tmdb.descobrir).toHaveBeenCalledWith({ with_keywords: '315058' }, 3);
+    expect(r).toMatchObject({ pagina: 3, totalPaginas: 5, resultados: [{ tmdbId: 7 }] });
+  });
+
+  test('comédia filtra pelo gênero 35', async () => {
+    const tmdb = { descobrir: vi.fn().mockResolvedValue({ page: 1, total_pages: 1, results: [] }) };
+    await criarServicoCatalogo({ tmdb, repositorio: {}, cacheHoras: 24 }).porGenero('comedia', 1);
+    expect(tmdb.descobrir).toHaveBeenCalledWith({ with_genres: '35' }, 1);
+  });
+});

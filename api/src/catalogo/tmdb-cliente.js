@@ -28,5 +28,16 @@ export function criarClienteTmdb({ token, fetch = globalThis.fetch, timeoutMs = 
       obter('/search/tv', { query: q, page: String(pagina), language: 'pt-BR', include_adult: 'false' }),
     serie: (tmdbId, idioma) => obter(`/tv/${tmdbId}`, { language: idioma }),
     temporada: (tmdbId, numero, idioma) => obter(`/tv/${tmdbId}/season/${numero}`, { language: idioma }),
+    emAlta: () => obter('/trending/tv/week', { language: 'pt-BR' }),
+    // Mais populares primeiro; o mínimo de votos tira da lista séries quase desconhecidas.
+    descobrir: (filtro, pagina) =>
+      obter('/discover/tv', {
+        ...filtro,
+        page: String(pagina),
+        sort_by: 'popularity.desc',
+        'vote_count.gte': '200',
+        include_adult: 'false',
+        language: 'pt-BR',
+      }),
   };
 }

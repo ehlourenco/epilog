@@ -1,4 +1,5 @@
 import { ErroApi } from '../erros.js';
+import { GENEROS } from './generos.js';
 import { mapearResultadoBusca, mapearSerie, mapearTemporada, ordenarTemporadas, urlPoster } from './mapeadores.js';
 
 export function estaFresco(data, horas, agora) {
@@ -29,6 +30,16 @@ export function criarServicoCatalogo({ tmdb, repositorio, cacheHoras, agora = ()
   return {
     async buscar(q, pagina) {
       return mapearResultadoBusca(await tmdb.buscarSeries(q, pagina));
+    },
+
+    // Em alta e gêneros vêm direto do TMDB, sem gravar no banco: a série só é salva quando alguém a abre.
+    async emAlta() {
+      const { resultados } = mapearResultadoBusca(await tmdb.emAlta());
+      return { resultados: resultados.slice(0, 12) };
+    },
+
+    async porGenero(slug, pagina) {
+      return mapearResultadoBusca(await tmdb.descobrir(GENEROS[slug].filtro, pagina));
     },
 
     async obterSerie(tmdbId) {
