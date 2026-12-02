@@ -16,7 +16,7 @@ Duração alvo: **10 minutos de demonstração**. O roteiro segue os casos de us
   - zoom de 125% para o projetor;
   - abas desnecessárias fechadas.
 - [ ] **Conta nova para a apresentação:** use um e-mail que ainda não exista, como `apresentacao-0212@example.com`, e o apelido `turma_otes`. Nos ensaios, use sempre e-mails que comecem com `apresentacao-` e terminem em `@example.com`.
-- [ ] **Apague as contas de ensaio** no painel do Supabase: em *Authentication → Users*, procure `apresentacao-` e apague cada uma (*Delete user*). Só devem sobrar as três `demo-*@example.com` e a sua conta pessoal. Apagar a conta apaga tudo o que ela fez: seguir, curtidas, resenhas e listas. Assim as resenhas de ensaio somem do Breaking Bad, a Ana volta a 2 seguidores e o apelido `turma_otes` fica livre para o dia.
+- [ ] **Apague as contas de ensaio** no painel do Supabase: em *Authentication → Users*, procure `apresentacao-` e apague cada uma (*Delete user*). Só devem sobrar as três `demo-*@example.com`, a sua conta pessoal e a da Nivea (`@nivea`, com a resenha de Breaking Bad que entra na demonstração). Apagar a conta apaga tudo o que ela fez: seguir, curtidas, resenhas e listas. Assim as resenhas de ensaio somem do Breaking Bad, a Ana volta a 2 seguidores e o apelido `turma_otes` fica livre para o dia.
 
 ## Subir
 
@@ -72,7 +72,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 ### 4. Nota e resenha (RF04)
 1. Volte para **Breaking Bad** e clique em **Avaliar**.
 2. Dê **4,5 estrelas**, escreva duas linhas e marque **Contém spoiler**. Clique em **Salvar**.
-3. Na série, aparece "Sua nota". Em **Resenhas**, o texto da sua resenha fica atrás de **Mostrar spoiler**, e a resenha da `@ana_series` aparece logo abaixo.
+3. Na série, aparece "Sua nota". Em **Resenhas**, o texto da sua resenha fica atrás de **Mostrar spoiler**. Logo abaixo vêm a resenha da `@nivea`, também com spoiler, e a da `@ana_series`.
 
 > **Fala:** "A nota e a resenha são da série, não do episódio. A data de publicação é do servidor: editar o texto depois não muda a data."
 
@@ -104,7 +104,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
   - API Express;
   - Supabase (Postgres com RLS) como banco e autenticação;
   - TMDB para o catálogo.
-- **Testes:** 161 automatizados (131 na API e 30 no front), mais 13 verificações das regras contra o banco real.
+- **Testes:** 189 automatizados (143 na API e 46 no front), mais 13 verificações das regras contra o banco real.
 - **Processo:** desenvolvimento por PRs no GitHub, um por requisito.
 
 ## Plano B
