@@ -3,13 +3,8 @@ import { Link } from 'react-router';
 import { useAuth } from '../auth/contexto.js';
 import { useMe } from '../conta/consultas.js';
 
-// Itens do menu da conta; os PRs da Etapa 2 acrescentam "Minhas listas" e "Atividade".
-const ITENS = [
-  { para: '/me/diario', rotulo: 'Diário' },
-  { para: '/me/listas', rotulo: 'Minhas listas' },
-  { para: '/me', rotulo: 'Perfil' },
-  { para: '/feed', rotulo: 'Atividade' },
-];
+// Diário, Minhas listas e Atividade ficam no topo (Cabecalho.jsx); aqui só o perfil e Sair.
+const ITENS = [{ para: '/me', rotulo: 'Perfil' }];
 
 export function MenuConta() {
   const { sair } = useAuth();
