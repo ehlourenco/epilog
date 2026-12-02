@@ -105,7 +105,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
   - API Express;
   - Supabase (Postgres com RLS) como banco e autenticação;
   - TMDB para o catálogo.
-- **Testes:** 205 automatizados (152 na API e 53 no front), mais 13 verificações das regras contra o banco real.
+- **Testes:** 206 automatizados (152 na API e 54 no front), mais 13 verificações das regras contra o banco real.
 - **Processo:** desenvolvimento por PRs no GitHub, um por requisito.
 
 ## Plano B
