@@ -44,11 +44,12 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 ## A demonstração
 
 ### 1. Catálogo (RF01), como visitante
-1. Na página inicial, digite `breaking` no campo de busca (os resultados aparecem enquanto você digita) e abra **Breaking Bad**.
-2. Mostre o pôster, os gêneros, a sinopse em português e a lista de temporadas.
-3. Abra a **Temporada 1**: são 7 episódios, com nome e descrição.
+1. A página inicial apresenta o app e mostra os gêneros e as séries **Em alta esta semana**. Clique em **Terror** (aparecem American Horror Story, Black Mirror…) e depois em **✕ Limpar**.
+2. Digite `breaking` no campo de busca (os resultados aparecem enquanto você digita) e abra **Breaking Bad**.
+3. Mostre o pôster, os gêneros, a sinopse em português e a lista de temporadas.
+4. Abra a **Temporada 1**: são 7 episódios, com nome e descrição.
 
-> **Fala:** "Os dados vêm do TMDB e ficam guardados no nosso banco, então a série abre mesmo se o TMDB cair. O rodapé tem a atribuição que o TMDB exige."
+> **Fala:** "Os dados vêm do TMDB e ficam guardados no nosso banco, então a série abre mesmo se o TMDB cair. Os gêneros e o Em alta também vêm de lá. O rodapé tem a atribuição que o TMDB exige."
 
 ### 2. Conta (RF02)
 1. Ainda sem login, clique em **Registrar** no episódio 1. O app manda para **Entrar**.
@@ -61,9 +62,10 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 1. Em **Registrar** no E01, a data já vem com o dia de hoje. Confirme em **Registrar**: aparece "Visto 1×".
 2. Registre o E01 **de novo**. A caixa **Reassistida** já vem marcada. Agora aparece "Visto 2×", mas o progresso continua em **1 de 7**.
 3. Registre o E02: o progresso vai para **2 de 7**.
-4. No menu da conta, abra **Diário**:
+4. No topo, clique em **Diário**:
    - "Em andamento" mostra a temporada;
    - "Registros" mostra cada visualização, com Editar e Excluir.
+5. Clique no logo **EpiLog**: o Início mostra Breaking Bad em **Continue assistindo**, com 2 de 7.
 
 > **Fala:** "O diário é por episódio, e cada visualização tem data. Reassistir cria um registro novo, mas não conta em dobro no progresso. É o exemplo do nosso resumo."
 
@@ -76,7 +78,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 
 ### 5. Listas (RF05)
 1. No campo **Buscar séries…** do cabeçalho, busque `stranger` e abra **Stranger Things**. Na página da série, clique em **+ Quero assistir**: o botão vira "✓ Na Quero assistir".
-2. No menu, abra **Minhas listas**. A Quero assistir vem primeiro e não pode ser apagada.
+2. No topo, clique em **Minhas listas**. A Quero assistir vem primeiro e não pode ser apagada.
 3. Crie a lista **"Favoritas da turma"**, **pública**.
 4. Volte para Breaking Bad e, em **Adicionar à lista ▾**, marque "Favoritas da turma". A caixa marca na hora.
 5. Faça o mesmo em Stranger Things.
@@ -85,7 +87,7 @@ A senha das três é a `DEMO_SENHA` do `api/.env`. Não é preciso entrar nelas 
 ### 6. Social: seguir, feed e curtir (RF06)
 1. Em Breaking Bad, clique em **@ana_series**, na resenha dela.
 2. O perfil mostra as resenhas, a lista pública e quantos seguidores ela tem. Clique em **Seguir**: o número sobe em 1.
-3. No menu, abra **Atividade** (o feed): a resenha da Ana aparece.
+3. No topo, clique em **Atividade** (o feed): a resenha da Ana aparece.
 4. Clique no **♡** da resenha: ele vira **♥** e a contagem sobe em 1.
 
 > **Fala:** "O feed mostra só as resenhas de quem você segue. Curtir é idempotente, então clicar duas vezes não quebra nada."
