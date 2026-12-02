@@ -11,3 +11,15 @@ export const apelidoSchema = z
   .toLowerCase()
   .regex(/^[a-z0-9_]{3,20}$/, { error: REGRA })
   .refine((apelido) => !RESERVADOS.has(apelido), { error: 'Esse apelido é reservado.' });
+
+// Trecho do apelido na busca de pessoas: aceita "@Ana " e procura por "ana".
+export const buscaPessoasSchema = z
+  .string({ error: 'Digite parte do apelido.' })
+  .trim()
+  .toLowerCase()
+  .transform((trecho) => trecho.replace(/^@+/, ''))
+  .pipe(
+    z.string().regex(/^[a-z0-9_]{2,20}$/, {
+      error: 'Digite ao menos 2 caracteres do apelido: letras sem acento, números ou _.',
+    }),
+  );
